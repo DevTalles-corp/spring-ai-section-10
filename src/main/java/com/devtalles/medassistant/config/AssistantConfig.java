@@ -37,7 +37,6 @@ public class AssistantConfig {
     private final PatientInfoTool patientInfoTool;
     private final DrugInfoTool drugInfoTool;
     private final AppointmentBookingTool appointmentBookingTool;
-    private final ChatMemory chatMemory;
     private final MedicalAuditAdvisor medicalAuditAdvisor;
 
     @Bean("geminiClient")

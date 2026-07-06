@@ -7,6 +7,7 @@ import com.devtalles.medassistant.service.AppointmentService;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Value;
@@ -49,11 +50,14 @@ public class AppointmentChainServiceImpl implements AppointmentChainService{
 
 
     private AppointmentRequest interpret(String userRequest, String model, Long userId){
-        String prompt = extractionTemplate.render(Map.of("pedido", userRequest, "fechaActual", LocalDate.now().toString()));
+        String prompt = extractionTemplate.render(Map.of("pedido", userRequest,
+                "fechaActual", LocalDate.now().toString()
+                ));
 
-        AppointmentRequest extracted = clientResolver.resolve(model)
+        AppointmentRequest extracted = ChatClient.create(clientResolver.resolveModel(model))
                 .prompt()
-                .system("Sos un extractor de datos. Extraés exactamente lo que dice el texto, sin interpretar ni cambiar nada.")
+                .system("Sos un extractor de datos. Extraés exactamente lo que dice el texto, " +
+                        "sin interpretar ni cambiar nada.")
                 .user(prompt)
                 .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, String.valueOf(userId)))
                 .call()
@@ -83,7 +87,7 @@ public class AppointmentChainServiceImpl implements AppointmentChainService{
 
         log.info("Chain paso 3 — turnos enviados al modelo: {}", available);
 
-        return clientResolver.resolve(model)
+        return ChatClient.create(clientResolver.resolveModel(model))
                 .prompt()
                 .system("Sos un asistente de gestión de turnos médicos. Respondé de forma breve y natural.")
                 .user(prompt)
