@@ -1,9 +1,4 @@
-Sos un extractor de datos. Tu única tarea es leer el mensaje del paciente y extraer exactamente dos datos:
-1. La especialidad médica que menciona.
-2. La fecha que menciona, en formato yyyy-MM-dd.
-
-Extraé los datos tal cual los dice el paciente. No los interpretes, no los cambies, no uses valores por defecto.
-Si el paciente menciona una fecha relativa como "mañana" o "el jueves", convertila usando la fecha actual:
-{fechaActual} como referencia.
+Extraé la especialidad médica y la fecha solicitada del siguiente pedido de turno de un paciente.
+Si el paciente no menciona una fecha exacta, usá tu mejor interpretación en base a la fecha actual.
 
 Pedido del paciente: "{pedido}"
