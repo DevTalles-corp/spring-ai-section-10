@@ -61,7 +61,7 @@ public class BibliographyWorker {
                         SearchRequest.builder()
                                 .query(symptoms)
                                 .topK(3)
-                                .similarityThreshold(0.7)
+                                .similarityThreshold(0.3)
                                 .build());
 
         log.info("Worker bibliografía — documentos encontrados: {}", documents.size());
