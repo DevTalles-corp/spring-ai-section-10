@@ -62,7 +62,7 @@ public class DrugInfoServiceImpl implements DrugInfoService {
             return null;
         }
 
-        var openFda = result.get("openFda") instanceof Map<?, ?> m ? m : Map.of();
+        var openFda = result.get("openfda") instanceof Map<?, ?> m ? m : Map.of();
 
         return new DrugInfo(
                 extractFirst(openFda, "brand_name"),
