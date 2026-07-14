@@ -34,15 +34,34 @@ public class ClientResolver {
     }
 
     public ChatClient resolve(String model){
-        return "ollama".equalsIgnoreCase(model) ? ollamaClient : geminiClient;
+        return switch (normalize(model)){
+            case "gemini" -> geminiClient;
+            case "ollama" -> ollamaClient;
+            default -> throw new IllegalArgumentException(
+                    "Modelo no soportado: '%s'. Valores válidos: gemini, ollama".formatted(model));
+        };
     }
 
-    public ChatModel resolveModel(String model){
-        return "ollama".equalsIgnoreCase(model) ? ollamaModel : geminiModel;
+    public ChatModel resolveModel(String model) {
+        return switch (normalize(model)) {
+            case "gemini" -> geminiModel;
+            case "ollama" -> ollamaModel;
+            default -> throw new IllegalArgumentException(
+                    "Modelo no soportado: '%s'. Valores válidos: gemini, ollama".formatted(model));
+        };
     }
 
     public VectorStore resolveVectorStore(String model) {
-        return "ollama".equalsIgnoreCase(model) ? ollamaVectorStore : googleVectorStore;
+        return switch (normalize(model)) {
+            case "gemini" -> googleVectorStore;
+            case "ollama" -> ollamaVectorStore;
+            default -> throw new IllegalArgumentException(
+                    "Modelo no soportado: '%s'. Valores válidos: gemini, ollama".formatted(model));
+        };
+    }
+
+    private String normalize(String model){
+        return model == null ? "gimini" : model.strip().toLowerCase();
     }
 }
 
