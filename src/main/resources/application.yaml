@@ -27,3 +27,35 @@ spring:
         url: http://localhost:8000
 #        collection-name: medassistant
 #        initialize-schema: true
+    mcp:
+      client:
+        stdio:
+          connections:
+            filesystem:
+              command: /Users/gchaldu/.nvm/versions/node/v22.20.0/bin/mcp-server-filesystem
+              args:
+                - "/Users/gchaldu/Desktop/curso-java/08-Spring-AI/sec-10/medassistant/src/main/resources/prompts"
+              env:
+                PATH: /Users/gchaldu/.nvm/versions/node/v22.20.0/bin:/usr/bin:/bin
+            github:
+              command: /Users/gchaldu/.nvm/versions/node/v22.20.0/bin/mcp-server-github
+              args:
+                - ""
+              env:
+                GITHUB_PERSONAL_ACCESS_TOKEN: ${GITHUB_TOKEN}
+                PATH: /Users/gchaldu/.nvm/versions/node/v22.20.0/bin:/usr/bin:/bin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
